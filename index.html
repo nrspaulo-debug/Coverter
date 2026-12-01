@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TAPAJÓS NÁUTICA - CONVERSOR METROS E PÉS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        marinho: '#061A33',
+                        royal: '#0B4F9F',
+                        royalHover: '#083B78',
+                        azulClaro: '#EBF3FC',
+                        azulBorda: '#B6D4F7',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* GARANTIA DE 100% LETRAS MAIÚSCULAS EM TODA A INTERFACE */
+        * {
+            text-transform: uppercase;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body class="bg-marinho text-marinho font-sans antialiased min-h-[100dvh] flex flex-col justify-between select-none">
+
+    <!-- CABEÇALHO DA LOJA TAPAJÓS NÁUTICA -->
+    <header class="bg-marinho border-b-2 border-royal px-4 py-3.5 shadow-lg sticky top-0 z-20">
+        <div class="max-w-md mx-auto flex items-center justify-center gap-3">
+            <!-- ÍCONE DE ÂNCORA SVG -->
+            <div class="bg-royal p-2.5 rounded-xl shadow-md border border-blue-400/30 shrink-0">
+                <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="5" r="3"/>
+                    <line x1="12" y1="22" x2="12" y2="8"/>
+                    <path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
+                </svg>
+            </div>
+            <div class="text-center">
+                <h1 class="text-white text-xl sm:text-2xl font-black tracking-wider leading-none">
+                    TAPAJÓS NÁUTICA
+                </h1>
+                <p class="text-blue-200 text-[11px] font-extrabold tracking-widest mt-1">
+                    CONVERSOR • METROS E PÉS
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ÁREA PRINCIPAL DO CONVERSOR -->
+    <main class="flex-1 w-full max-w-md mx-auto px-3.5 py-3 flex flex-col justify-between gap-3">
+
+        <!-- CARTÃO BRANCO DE CONVERSÃO -->
+        <section class="bg-white rounded-2xl p-4 shadow-2xl border-2 border-azulBorda flex flex-col gap-2.5">
+            
+            <!-- CAMPO 1: METROS (M) -->
+            <div class="bg-azulClaro rounded-xl p-3.5 border-2 border-azulBorda focus-within:border-royal focus-within:bg-white transition-colors">
+                <div class="flex justify-between items-center mb-1">
+                    <label for="campo-metros" class="text-marinho text-sm sm:text-base font-black tracking-wide">
+                        METROS (M)
+                    </label>
+                    <span class="text-xs font-black bg-royal text-white px-2.5 py-0.5 rounded-md">
+                        M
+                    </span>
+                </div>
+                <input 
+                    type="text" 
+                    id="campo-metros" 
+                    inputmode="decimal" 
+                    placeholder="0,00"
+                    autocomplete="off"
+                    oninput="converterMetrosParaPes()"
+                    onkeyup="converterMetrosParaPes()"
+                    onchange="converterMetrosParaPes()"
+                    class="w-full bg-transparent text-4xl sm:text-5xl font-black text-marinho placeholder-slate-300 focus:outline-none tracking-tight"
+                >
+            </div>
+
+            <!-- DIVISOR APENAS COM ÍCONE CIRCULAR DE SETAS PARA CIMA E PARA BAIXO -->
+            <div class="flex items-center justify-center -my-3.5 z-10">
+                <div class="bg-royal text-white p-2.5 rounded-full shadow-lg border-4 border-white">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- CAMPO 2: PÉS (FT) -->
+            <div class="bg-azulClaro rounded-xl p-3.5 border-2 border-azulBorda focus-within:border-royal focus-within:bg-white transition-colors">
+                <div class="flex justify-between items-center mb-1">
+                    <label for="campo-pes" class="text-marinho text-sm sm:text-base font-black tracking-wide">
+                        PÉS (FT)
+                    </label>
+                    <span class="text-xs font-black bg-royal text-white px-2.5 py-0.5 rounded-md">
+                        FT
+                    </span>
+                </div>
+                <input 
+                    type="text" 
+                    id="campo-pes" 
+                    inputmode="decimal" 
+                    placeholder="0,00"
+                    autocomplete="off"
+                    oninput="converterPesParaMetros()"
+                    onkeyup="converterPesParaMetros()"
+                    onchange="converterPesParaMetros()"
+                    class="w-full bg-transparent text-4xl sm:text-5xl font-black text-marinho placeholder-slate-300 focus:outline-none tracking-tight"
+                >
+            </div>
+
+            <!-- BOTÃO ÚNICO GRANDE E LARGO: LIMPAR -->
+            <div class="pt-1.5">
+                <button 
+                    type="button" 
+                    id="btn-limpar"
+                    onclick="limparTudo()"
+                    class="w-full bg-royal hover:bg-royalHover active:scale-[0.98] text-white font-black text-lg py-4 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 tracking-wider"
+                >
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    <span>LIMPAR</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ATALHOS RÁPIDOS DE MEDIDAS NÁUTICAS -->
+        <section class="bg-[#0A264B] rounded-2xl p-3.5 border border-royal/60 shadow-lg">
+            <h2 class="text-blue-200 text-xs font-black tracking-widest mb-2.5 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
+                </svg>
+                <span>ATALHOS RÁPIDOS NÁUTICOS</span>
+            </h2>
+
+            <!-- GRADE 3x3 COM OS 9 ATALHOS EXATOS SOLICITADOS -->
+            <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="selecionarPes(16)" class="bg-royal hover:bg-royalHover active:scale-95 text-white font-black text-xs sm:text-sm py-3 rounded-xl border border-blue-400/30 transition-all shadow">
+                    16 PÉS
+                </button>
+                <button type="button" onclick="selecionarPes(19)" class="bg-royal hover:bg-royalHover active:scale-95 text-white font-black text-xs sm:text-sm py-3 rounded-xl border border-blue-400/30 transition-all shadow">
+                    19 PÉS
+                </button>
+                <button type="button" onclick="selecionarPes(22)" class="bg-royal hover:bg-royalHover active:scale-95 text-white font-black text-xs sm:text-sm py-3 rounded-xl border border-blue-400/30 transition-all shadow">
+                    22 PÉS
+                </button>
+                <button type="button" onclick="selecionarPes(26)" class="bg-royal hover:bg-royalHover active:scale-95 text-white font-black text-xs sm:text-sm py-3 rounded-xl border border-blue-400/30 transition-all shadow">
+                    26 PÉS
+                </button>
+                <button type="button" onclick="selecionarPes(30)" class="bg-royal hover:bg-royalHover active:scale-95 text-white font-black text-xs sm:text-sm py-3 rounded-xl border border-blue-400/30 transition-all shadow">
+                    30 PÉS
+                </button>
+                <button type="button" onclick="selecionarPes(36)" class="bg-royal hover:bg-royalHover active:scale-95 text-white font-black text-xs sm:text-sm py-3 rounded-xl border border-blue-400/30 transition-all shadow">
+                    36 PÉS
+                </button>
+                <button type="button" onclick="selecionarPes(40)" class="bg-royal hover:bg-royalHover active:scale-95 text-white font-black text-xs sm:text-sm py-3 rounded-xl border border-blue-400/30 transition-all shadow">
+                    40 PÉS
+                </button>
+                <button type="button" onclick="selecionarMetros(10)" class="bg-marinho hover:bg-royal active:scale-95 text-azulClaro font-black text-xs sm:text-sm py-3 rounded-xl border border-blue-400/40 transition-all shadow">
+                    10 M
+                </button>
+                <button type="button" onclick="selecionarMetros(30)" class="bg-marinho hover:bg-royal active:scale-95 text-azulClaro font-black text-xs sm:text-sm py-3 rounded-xl border border-blue-400/40 transition-all shadow">
+                    30 M
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="text-center py-2 px-4 text-blue-200/70 text-[10px] font-extrabold tracking-widest">
+        TAPAJÓS NÁUTICA • CONVERSOR OFICIAL
+    </footer>
+
+    <!-- JAVASCRIPT DE CONVERSÃO SIMPLES, DIRETO E SEM BUGS -->
+    <script>
+        // CONSTANTES DE CONVERSÃO EXATAS
+        const METROS_PARA_PES = 3.28084;
+        const PES_PARA_METROS = 0.3048;
+
+        /**
+         * Converte o texto digitado (aceitando ponto ou vírgula) em número válido
+         */
+        function extrairNumero(texto) {
+            if (!texto) return NaN;
+            // Mantém apenas dígitos, vírgula e ponto
+            var limpo = texto.replace(/[^0-9.,]/g, '');
+            // Troca vírgula por ponto para o cálculo matemático
+            limpo = limpo.replace(/,/g, '.');
+            // Se houver mais de um ponto, mantém apenas o primeiro
+            var partes = limpo.split('.');
+            if (partes.length > 2) {
+                limpo = partes[0] + '.' + partes.slice(1).join('');
+            }
+            return parseFloat(limpo);
+        }
+
+        /**
+         * Formata o resultado com 2 casas decimais e vírgula brasileira (ex: 32,81)
+         */
+        function formatarResultadoBR(valor) {
+            if (isNaN(valor) || !isFinite(valor)) return '';
+            return valor.toFixed(2).replace('.', ',');
+        }
+
+        /**
+         * Converte METROS (M) -> PÉS (FT) em tempo real
+         */
+        function converterMetrosParaPes() {
+            var campoMetros = document.getElementById('campo-metros');
+            var campoPes = document.getElementById('campo-pes');
+            var textoDigitado = campoMetros.value.trim();
+
+            if (textoDigitado === '') {
+                campoPes.value = '';
+                return;
+            }
+
+            var metros = extrairNumero(textoDigitado);
+            if (isNaN(metros)) {
+                campoPes.value = '';
+                return;
+            }
+
+            var resultadoPes = metros * METROS_PARA_PES;
+            campoPes.value = formatarResultadoBR(resultadoPes);
+        }
+
+        /**
+         * Converte PÉS (FT) -> METROS (M) em tempo real
+         */
+        function converterPesParaMetros() {
+            var campoPes = document.getElementById('campo-pes');
+            var campoMetros = document.getElementById('campo-metros');
+            var textoDigitado = campoPes.value.trim();
+
+            if (textoDigitado === '') {
+                campoMetros.value = '';
+                return;
+            }
+
+            var pes = extrairNumero(textoDigitado);
+            if (isNaN(pes)) {
+                campoMetros.value = '';
+                return;
+            }
+
+            var resultadoMetros = pes * PES_PARA_METROS;
+            campoMetros.value = formatarResultadoBR(resultadoMetros);
+        }
+
+        /**
+         * Aplica valor rápido em PÉS
+         */
+        function selecionarPes(valorPes) {
+            var campoPes = document.getElementById('campo-pes');
+            campoPes.value = String(valorPes);
+            converterPesParaMetros();
+        }
+
+        /**
+         * Aplica valor rápido em METROS
+         */
+        function selecionarMetros(valorMetros) {
+            var campoMetros = document.getElementById('campo-metros');
+            campoMetros.value = String(valorMetros);
+            converterMetrosParaPes();
+        }
+
+        /**
+         * Limpa os dois campos e foca em METROS
+         */
+        function limparTudo() {
+            var campoMetros = document.getElementById('campo-metros');
+            var campoPes = document.getElementById('campo-pes');
+            campoMetros.value = '';
+            campoPes.value = '';
+            campoMetros.focus();
+        }
+
+        // GARANTE LISTENERS ADICIONAIS APÓS O CARREGAMENTO COMPLETO DA PÁGINA
+        window.onload = function() {
+            var campoMetros = document.getElementById('campo-metros');
+            var campoPes = document.getElementById('campo-pes');
+
+            campoMetros.addEventListener('input', converterMetrosParaPes);
+            campoMetros.addEventListener('keyup', converterMetrosParaPes);
+            campoMetros.addEventListener('change', converterMetrosParaPes);
+
+            campoPes.addEventListener('input', converterPesParaMetros);
+            campoPes.addEventListener('keyup', converterPesParaMetros);
+            campoPes.addEventListener('change', converterPesParaMetros);
+        };
+    </script>
+</body>
+</html>
